@@ -6,7 +6,7 @@ import pluginNode from 'eslint-plugin-n'
 
 const config = [
   {
-    ignores: ['lib/*.{js,cjs}', 'test/fixtures/**', 'eslint.config.js'],
+    ignores: ['lib/index.*', 'test/fixtures/**', 'eslint.config.js'],
     languageOptions: {
       globals: {
         ...globals.node
@@ -28,6 +28,7 @@ const config = [
       'import-x/first': 'error',
       'import-x/no-anonymous-default-export': 'error',
       'import-x/no-unassigned-import': 'error',
+      'import-x/named': 0,
       'import-x/no-internal-modules': [
         'error',
         {

@@ -1,3 +1,4 @@
+/* eslint import-x/no-named-as-default-member:0, import-x/default:0 */
 import assert from 'assert'
 import { resolve, dirname } from 'node:path'
 import { readFileSync } from 'node:fs'
