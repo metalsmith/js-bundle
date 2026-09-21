@@ -70,7 +70,7 @@
     "test:e2e": "serve -l 3000 test/fixtures"
   },
   "engines": {
-    "node": ">=14.18.0"
+    "node": ">=16"
   },
   "publishConfig": {
     "access": "public"
