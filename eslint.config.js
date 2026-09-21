@@ -1,12 +1,12 @@
 import js from '@eslint/js'
 import globals from 'globals'
 import prettier from 'eslint-config-prettier'
-import pluginImport from 'eslint-plugin-import'
+import { importX } from 'eslint-plugin-import-x'
 import pluginNode from 'eslint-plugin-n'
 
 const config = [
   {
-    ignores: ['lib/**', 'test/index.cjs', 'test/fixtures/**'],
+    ignores: ['lib/*.{js,cjs}', 'test/fixtures/**', 'eslint.config.js'],
     languageOptions: {
       globals: {
         ...globals.node
@@ -18,16 +18,17 @@ const config = [
 
     rules: {
       ...js.configs.recommended.rules,
+      ...importX.flatConfigs.recommended.rules,
       'no-console': 'error',
       'prefer-const': 'error',
       'no-var': 'error',
       'no-use-before-define': 'error',
       'no-await-in-loop': 'error',
       'n/exports-style': [0, 'error'],
-      'import/first': 'error',
-      'import/no-anonymous-default-export': 'error',
-      'import/no-unassigned-import': 'error',
-      'import/no-internal-modules': [
+      'import-x/first': 'error',
+      'import-x/no-anonymous-default-export': 'error',
+      'import-x/no-unassigned-import': 'error',
+      'import-x/no-internal-modules': [
         'error',
         {
           allow: ['src/**']
@@ -35,7 +36,7 @@ const config = [
       ]
     },
     plugins: {
-      import: pluginImport,
+      'import-x': importX,
       n: pluginNode,
       prettier: prettier
     }
