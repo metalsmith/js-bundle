@@ -1,1 +1,1 @@
-"use strict";(()=>{var param=1;function test(){}var YourHalo=class{static returnSomething(){return"something"}};new YourHalo;data.text.p.toLowerCase();test(param);document.getElementById("app").style.cssText=""})();
+(()=>{var param=1;function test(){}var YourHalo=class{static returnSomething(){return"something"}};new YourHalo;data.text.p.toLowerCase();test(param);document.getElementById("app").style.cssText=""})();

@@ -1,18 +1,14 @@
-import { transform, loadOptions } from '@babel/core'
+import { transform, loadOptionsSync } from '@babel/core'
 
 export default function es5PluginInit() {
   return function es5Plugin(files, ms, done) {
     const isDev = ms.env('NODE_ENV') === 'development'
     const transforms = []
-    const options = loadOptions({
+    const options = loadOptionsSync({
       envName: ms.env('NODE_ENV'),
       presets: [
         [
-          '@babel/preset-env',
-          {
-            useBuiltIns: 'entry',
-            corejs: '3.22'
-          }
+          '@babel/preset-env'
         ]
       ],
       targets: '> 0.25%, not dead',
