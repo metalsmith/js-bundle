@@ -21,7 +21,8 @@ function normalizeOptions(options = {}, metalsmith, debug) {
   const define = Object.entries(options.define || metalsmith.env()).reduce((acc, [name, value]) => {
     if (typeof value === 'undefined') {
       debug.warn('Define option "%s" value is undefined', name)
-      acc[`process.env.${name}`] = 'undefined'
+      // esbuild expects a string for NODE_ENV. Keep explicit defines and other variables unchanged.
+      acc[`process.env.${name}`] = !options.define && name === 'NODE_ENV' ? '"undefined"' : 'undefined'
       return acc
     }
     // see notes at https://esbuild.github.io/api/#define, string values require explicit quotes
