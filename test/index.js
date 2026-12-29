@@ -3,6 +3,7 @@ import assert from 'assert'
 import { resolve, dirname } from 'node:path'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { runInNewContext } from 'node:vm'
 import equals from 'assert-dir-equal'
 import Metalsmith from 'metalsmith'
 import plugin from '../src/index.js'
@@ -128,6 +129,28 @@ describe('@metalsmith/js-bundle', function () {
       return str
     }, '')
     assert.strictEqual(plugin().name, camelCased.replace(/~/g, ''))
+  })
+
+  async function bundleEnv(options) {
+    const files = await Metalsmith(fixture('option-define'))
+      .env('NODE_ENV', undefined)
+      .env('DEBUG', undefined)
+      .use(plugin({ entries: { index: './env.js' }, ...options }))
+      .run({})
+
+    const window = {}
+    runInNewContext(files['index.js'].contents.toString(), { window })
+    return window
+  }
+
+  it('should quote an undefined NODE_ENV from metalsmith.env() without changing other variables', async function () {
+    const env = await bundleEnv({ logOverride: { 'suspicious-define': 'error' } })
+    assert.deepStrictEqual(env, { mode: 'undefined', debug: undefined })
+  })
+
+  it('should preserve an undefined NODE_ENV in an explicit define option', async function () {
+    const env = await bundleEnv({ define: { NODE_ENV: undefined, DEBUG: false }, logLevel: 'silent' })
+    assert.deepStrictEqual(env, { mode: undefined, debug: false })
   })
 
   testcases.forEach(({ name, dir, options }) => {
